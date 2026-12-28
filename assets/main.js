@@ -68,4 +68,42 @@
       s.addEventListener('blur',off);
     });
   }
+
+  /* count-up */
+  var cnt=[].slice.call(d.querySelectorAll('[data-to]'));
+  var cio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);run(e.target)})},{threshold:.4}):null;
+  function run(el){
+    var to=parseFloat(el.getAttribute('data-to')),dec=+(el.getAttribute('data-dec')||0),suf=el.getAttribute('data-suf')||'',t0=null,dur=reduce?1:1800;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN'))+suf;if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  cnt.forEach(function(el){cio?cio.observe(el):0});
+
+  /* lead form: email + WhatsApp */
+  var WA='916306194479', ENDPOINT='https://formsubmit.co/ajax/info@velociramedia.in';
+  d.querySelectorAll('form.lead-form').forEach(function(form){
+    var err=form.querySelector('.ferr'), btn=form.querySelector('button[type=submit]');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(form.elements._honey&&form.elements._honey.value)return;
+      if(!form.checkValidity()){form.reportValidity();return}
+      var v=function(n){return form.elements[n]?form.elements[n].value.trim():''};
+      var data={name:v('name'),phone:v('phone'),email:v('email'),company:v('company'),service:v('service'),message:v('message'),
+        _subject:'New enquiry from velociramedia.in: '+v('name'),_template:'table',_captcha:'false',_replyto:v('email')};
+      var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Velocira Media, I am '+data.name+(data.company?' from '+data.company:'')+'.\nNeed: '+(data.service||'a campaign')+'\n'+data.message+'\nPhone: '+data.phone+(data.email?'\nEmail: '+data.email:''));
+      btn.disabled=true;var old=btn.textContent;btn.textContent='Sending...';err.classList.remove('show');
+      var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort()},9000);
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+        .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){return true},function(){return false})
+        .then(function(ok){
+          clearTimeout(to);btn.disabled=false;btn.textContent=old;
+          var st=form.querySelector('.fstate');
+          st.querySelector('.who').textContent=data.name.split(' ')[0];
+          st.querySelector('.res').textContent=ok?'Your message is on its way to our email.':'We could not send the email, but you can still reach us on WhatsApp.';
+          var a=st.querySelector('a.btn-wa');a.href=wa;
+          form.classList.add('sent');
+          setTimeout(function(){var w=null;try{w=window.open(wa,'_blank')}catch(e){}if(!w){location.href=wa}},1400);
+        });
+    });
+  });
 })();
