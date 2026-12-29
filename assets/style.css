@@ -473,3 +473,10 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
 .ccard{border:1px solid rgba(255,255,255,.08)}
 .rail a{outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
 main{overflow-x:clip}
+/* v5.2 eye-catch */
+.stat b{background:linear-gradient(120deg,#ff6b5a,#ffb340 55%,#27d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .btn-sun{box-shadow:0 10px 40px -8px rgba(255,107,90,.55);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 14px 56px -6px rgba(255,179,64,.7)}}
+.ccard,.cwhy,.why{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ccard:hover{transform:translateY(-8px);box-shadow:0 30px 60px -24px rgba(11,19,48,.45)}
+@media(prefers-reduced-motion:reduce){.hero .btn-sun{animation:none}}
