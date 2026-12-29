@@ -106,4 +106,41 @@
         });
     });
   });
+
+  /* cursor spotlight on dark sections */
+  if(matchMedia('(pointer:fine)').matches&&!reduce){
+    d.querySelectorAll('.on-dark').forEach(function(sec){
+      var sp=d.createElement('div');sp.className='spot';sp.setAttribute('aria-hidden','true');sec.insertBefore(sp,sec.firstChild);
+      sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect();sec.style.setProperty('--mx',(e.clientX-r.left)+'px');sec.style.setProperty('--my',(e.clientY-r.top)+'px')});
+    });
+  }
+
+  /* network constellation */
+  var cv=d.getElementById('netCanvas');
+  if(cv&&cv.getContext){
+    var cx=cv.getContext('2d'),W=0,H=0,pts=[],dpr=Math.min(2,window.devicePixelRatio||1),vis=true,mx=-999,my=-999;
+    var cols=['255,107,90','255,179,64','39,211,238','59,108,255'];
+    function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(260,Math.max(90,W*H/5200)));pts=[];
+      for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*2+1.2,c:cols[i%4],p:Math.random()*6.28});}
+    function frame(t){
+      if(vis){
+        cx.clearRect(0,0,W,H);
+        for(var i=0;i<pts.length;i++){var a=pts[i];
+          if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+          var tw=.55+.45*Math.sin(t/900+a.p);
+          for(var k=i+1;k<pts.length;k++){var b=pts[k],dx=a.x-b.x,dy=a.y-b.y,dd=dx*dx+dy*dy;
+            if(dd<12000){cx.strokeStyle='rgba('+a.c+','+(.4*(1-dd/12000))+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+          var md=(a.x-mx)*(a.x-mx)+(a.y-my)*(a.y-my),boost=md<20000?1+(1-md/20000)*2.2:1;
+          cx.fillStyle='rgba('+a.c+','+(1*tw)+')';cx.beginPath();cx.arc(a.x,a.y,a.r*boost,0,6.283);cx.fill();
+        }
+      }
+      if(!reduce)requestAnimationFrame(frame);
+    }
+    size();addEventListener('resize',size);
+    cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+    cv.parentNode.addEventListener('pointerleave',function(){mx=my=-999});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
+    requestAnimationFrame(frame);
+  }
 })();

@@ -452,3 +452,24 @@ dialog{max-width:min(560px,calc(100vw - 24px))}
 }
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cd-media figure:nth-child(2){margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.rail-track,.marquee-track{animation:none!important}}
+
+/* ===== aesthetic polish ===== */
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.on-dark{position:relative}
+.on-dark>.wrap,.on-dark>.mesh+.wrap{z-index:1}
+.spot{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.07),transparent 62%);opacity:0;transition:opacity .6s}
+.on-dark:hover>.spot{opacity:1}
+.stat,.steps li,.cway{position:relative}
+.stat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,107,90,.7),rgba(255,255,255,.04) 40%,rgba(39,211,238,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.sec-top h2.big,.contact-wrap h2,.close h2{letter-spacing:-.04em}
+.paper .sec-top{border-bottom:1px solid var(--line-l);padding-bottom:clamp(22px,3vw,36px)}
+.net{overflow:hidden;min-height:clamp(520px,60vw,720px);display:flex;align-items:center}
+.net canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.net-copy{position:relative;max-width:var(--max)}
+.net-copy h2{margin-bottom:20px}
+.net-copy p{color:var(--muted-d);font-size:19px;max-width:52ch;margin:0 0 28px}
+.net::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 0,rgba(7,11,26,.45) 38%,transparent 66%)}
+.net .wrap{z-index:2}
+.ccard{border:1px solid rgba(255,255,255,.08)}
+.rail a{outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+main{overflow-x:clip}
