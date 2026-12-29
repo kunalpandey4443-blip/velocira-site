@@ -499,3 +499,12 @@ main{overflow-x:clip}
 .live[data-live].tick{animation:tk .6s}
 @keyframes tk{0%{color:#ffb340}100%{color:inherit}}
 @media(max-width:760px){.growth .gpanels{grid-template-columns:1fr}.gchart{height:190px}.gpanel{padding:22px 20px 14px}}
+.wm{display:inline-block;font-weight:800;letter-spacing:.02em;color:#e8ecff;font-size:22px;line-height:1;opacity:.92;white-space:nowrap}
+.w-nike{font-style:italic;font-weight:900;letter-spacing:-.02em;font-size:26px}
+.w-tata{letter-spacing:.28em;color:#5aa8ff}
+.w-titan{letter-spacing:.2em;color:#f2c14e}
+.w-mx{color:#3ea6ff;letter-spacing:-.01em}
+.w-aashirvaad{color:#ffb340;font-family:Georgia,serif;font-weight:700;letter-spacing:0}
+@media(max-width:560px){.stat b{font-size:clamp(24px,7.4vw,34px)}.stats{gap:10px}.stat{padding:16px 12px}.wm{font-size:18px}.w-nike{font-size:22px}}
+.gpanel{opacity:1!important;transform:none!important}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr!important}.stat b{font-size:clamp(30px,9vw,40px)}}

@@ -20,7 +20,7 @@
   addEventListener('scroll',prog,{passive:true});prog();
 
   /* gentle reveal */
-  var rv=[].slice.call(d.querySelectorAll('.case,.svc a,.steps li,.sblock,.cbox,.facts,details,.sec-top,.gpanel,.founder,.reach,.prose,.tl-wrap,.close .wrap'));
+  var rv=[].slice.call(d.querySelectorAll('.case,.svc a,.steps li,.sblock,.cbox,.facts,details,.sec-top,.founder,.reach,.prose,.tl-wrap,.close .wrap'));
   rv.forEach(function(el){el.classList.add('rv')});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -185,6 +185,7 @@
       charts.forEach(function(ch){o2.observe(ch.c)});
     }else charts.forEach(function(ch){ch.vis=true});
     if(reduce){charts.forEach(function(ch){ch.t=1;ch.vis=true;draw(ch)});window.addEventListener('resize',function(){charts.forEach(draw)});return}
+    setTimeout(function(){charts.forEach(function(ch){ch.vis=true})},1200);
     requestAnimationFrame(frame);
     setInterval(function(){
       state.forEach(function(s){
